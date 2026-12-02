@@ -477,4 +477,5 @@ const sweeper = setInterval(() => {
 }, 5000);
 if (sweeper.unref) sweeper.unref();
 
+router.internals = { rooms: rooms, findMember: findMember };
 module.exports = router;

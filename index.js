@@ -56,6 +56,7 @@ app.get("/api/products", (req, res) => {
 app.use("/api/music", require("./zynoxify-music-route-hardened"));
 app.use("/api/auth", require("./zynoxify-auth-route"));
 app.use("/api/room", require("./zynoxify-room-route"));
+app.use("/api/room-extras", require("./zynoxify-room-extras-route"));
 
 app.listen(PORT, () => {
   console.log(
