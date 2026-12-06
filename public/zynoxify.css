@@ -1,3 +1,4 @@
+@layer legacy {
 /* ==========================================================================
    ZYNOXIFY MUSIC — YOUTUBE MUSIC INSPIRED TACTILE CLAYMORPHISM DESIGN SYSTEM
    Scoped strictly under .zyx-* classes so global styles are never affected.
@@ -3380,4 +3381,6 @@ svg.zyx-pt-hero .zp-waves path:nth-child(2n) { animation-delay: .5s; }
   border-radius: 16px 16px 4px 16px;
   color: #fff;
   background: linear-gradient(145deg,var(--zx-accent-hi),var(--zx-accent) 55%,var(--zx-accent-dim));
+}
+
 }

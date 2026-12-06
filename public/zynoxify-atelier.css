@@ -1,0 +1,183 @@
+/* ZYNOXIFY "ATELIER" LAYOUT: a new structure, not just new colours.
+   Works together with the Brass & Ink colours. The old stylesheet sits in a cascade layer called "legacy",
+   so everything here wins without a fight. Turn it off from the Look row in the profile menu. */
+
+/* ---------- page frame ---------- */
+html[data-zyx-layout="atelier"] .zyx-root { font-family: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-orbs { display: none; }
+
+/* ---------- header: a quiet masthead ---------- */
+html[data-zyx-layout="atelier"] .zyx-root .zyx-head { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; flex: 0 0 auto; height: 58px; padding: env(safe-area-inset-top) 16px 0 18px; position: relative; z-index: 3; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-brand { all: unset; display: flex; align-items: center; gap: 10px; margin-right: auto; min-width: 0; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-logo { all: unset; display: block; width: 26px; height: 26px; filter: hue-rotate(53deg) saturate(.9); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-logo svg { width: 100%; height: 100%; display: block; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-logo::after { display: none; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-brand-copy { display: block; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-wordmark { font-size: 13px; letter-spacing: .34em; font-weight: 700; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-greet { display: none; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-head .zyx-chip { all: unset; box-sizing: border-box; order: 1; width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-head .zyx-chip #zyx-status-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-led { width: 7px; height: 7px; border-radius: 50%; border: 0; background: var(--zx-muted); display: block; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-led[data-state="ok"] { background: #8fd6a3; box-shadow: 0 0 0 4px rgba(143, 214, 163, .14); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-head .zyx-home-shuffle, html[data-zyx-layout="atelier"] .zyx-root .zyx-head .zyx-fs-btn, html[data-zyx-layout="atelier"] .zyx-root .zyx-head .zyx-acct-btn {
+  all: unset; box-sizing: border-box; display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; color: var(--zx-text-soft); cursor: pointer; position: relative;
+  transition: background .2s, transform .15s;
+}
+html[data-zyx-layout="atelier"] .zyx-root .zyx-head .zyx-home-shuffle { order: 2; } html[data-zyx-layout="atelier"] .zyx-root .zyx-head .zyx-fs-btn { order: 3; } html[data-zyx-layout="atelier"] .zyx-root .zyx-head .zyx-acct-btn { order: 4; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-head .zyx-home-shuffle:active, html[data-zyx-layout="atelier"] .zyx-root .zyx-head .zyx-fs-btn:active, html[data-zyx-layout="atelier"] .zyx-root .zyx-head .zyx-acct-btn:active { transform: scale(.9); background: rgba(243, 236, 223, .08); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-head .zyx-ic { width: 20px; height: 20px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-head .zyx-acct-btn { border: 1px solid var(--zx-edge); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-head .zyx-acct-btn.is-in { background: var(--zx-grad); color: var(--zx-accent-ink); border-color: transparent; box-shadow: none; }
+
+/* ---------- home ---------- */
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home { padding: 0 0 130px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mood-rail { all: unset; box-sizing: border-box; display: flex; gap: 24px; padding: 0 18px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--zx-edge); margin-bottom: 4px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mood-rail::-webkit-scrollbar { display: none; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mood { all: unset; box-sizing: border-box; flex: 0 0 auto; padding: 15px 0 13px; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--zx-muted); cursor: pointer; position: relative; white-space: nowrap; transition: color .2s; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mood .zyx-ic { display: none; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mood.is-active { background: none; box-shadow: none; color: var(--zx-text); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mood.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--zx-accent); border-radius: 2px; animation: zyx-underline .3s cubic-bezier(.16, .84, .24, 1); }
+@keyframes zyx-underline { from { transform: scaleX(0); } to { transform: none; } }
+
+/* Mehfil hero */
+html[data-zyx-layout="atelier"] .zyx-root .zyx-pt-card { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 16px; margin: 22px 18px 6px; padding: 22px 18px 22px 20px; width: calc(100% - 36px); position: relative; overflow: hidden; cursor: pointer;
+  border: 1px solid rgba(227, 167, 60, .28); border-radius: 8px; background: linear-gradient(120deg, rgba(227, 167, 60, .14), transparent 60%), #0e1017; transition: transform .2s, border-color .2s; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-pt-card::before { content: ""; position: absolute; right: -30px; top: -30px; width: 140px; height: 140px; border-radius: 50%; border: 1px solid rgba(227, 167, 60, .18); box-shadow: 0 0 0 18px rgba(227, 167, 60, .04), 0 0 0 38px rgba(227, 167, 60, .025); pointer-events: none; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-pt-card:active { transform: scale(.985); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-pt-art { display: none; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-pt-card .zyx-pt-copy { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; position: relative; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-pt-copy strong { font-family: var(--zx-serif); font-size: 28px; font-weight: 650; line-height: 1; letter-spacing: -.01em; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-pt-copy small { color: var(--zx-muted); font-size: 12.5px; line-height: 1.4; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-pt-card > .zyx-ic:last-child { width: 44px; height: 44px; padding: 11px; box-sizing: border-box; border-radius: 50%; background: var(--zx-grad); color: var(--zx-accent-ink); flex: 0 0 auto; position: relative; }
+
+/* section headings */
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-section { padding: 0; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 30px 18px 14px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-section-head > div:first-child { min-width: 0; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-section-head h2 { margin: 0; font-size: 22px; line-height: 1.1; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-section-head p { margin: 6px 0 0; font-size: 12px; color: var(--zx-muted); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-page-tools { display: flex; align-items: center; gap: 4px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-page-arrow { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--zx-edge); color: var(--zx-text-soft); cursor: pointer; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-page-arrow:disabled { opacity: .3; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-page-arrow .zyx-ic { width: 14px; height: 14px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-page-count { font-size: 11px; color: var(--zx-muted); letter-spacing: .08em; min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* quick picks: plain covers, no boxes */
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-pager { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-pager::-webkit-scrollbar { display: none; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-pages { display: flex; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-page { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; padding: 0 18px; box-sizing: border-box; align-content: start; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-track { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 9px; min-width: 0; cursor: pointer; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-cover { display: block; position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: linear-gradient(150deg, hsl(var(--tile-hue, 30), 30%, 22%), #0e1017); box-shadow: 0 6px 14px rgba(0, 0, 0, .35); transition: transform .25s cubic-bezier(.16, .84, .24, 1); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-track:active .zyx-home-cover { transform: scale(.96); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-cover-initial { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--zx-serif); font-size: 30px; color: rgba(243, 236, 223, .7); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-cover-index { display: none; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-track-title { font-size: 12.5px; font-weight: 600; line-height: 1.3; color: var(--zx-text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-track-artist { font-size: 11px; color: var(--zx-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: -4px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-track.is-current .zyx-home-track-title { color: var(--zx-accent-hi); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-track.is-current .zyx-home-cover { box-shadow: 0 0 0 2px var(--zx-accent), 0 8px 18px rgba(0, 0, 0, .45); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-dots { display: flex; justify-content: center; gap: 6px; padding: 16px 0 0; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-dot { width: 5px; height: 5px; border-radius: 3px; background: rgba(243, 236, 223, .22); transition: width .25s, background .25s; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-home-dot.is-active { width: 18px; background: var(--zx-accent); }
+
+/* sound capsules as posters */
+html[data-zyx-layout="atelier"] .zyx-root .zyx-caps { display: flex; gap: 12px; overflow-x: auto; padding: 0 18px 8px; scroll-snap-type: x proximity; scrollbar-width: none; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-caps::-webkit-scrollbar { display: none; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-cap { all: unset; box-sizing: border-box; position: relative; flex: 0 0 148px; height: 196px; padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; cursor: pointer; scroll-snap-align: start;
+  border-radius: 8px; border: 1px solid var(--zx-edge); background: linear-gradient(165deg, hsl(var(--h), 38%, 20%) 0%, hsl(var(--h2), 30%, 8%) 100%); transition: transform .25s cubic-bezier(.16, .84, .24, 1); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-cap:active { transform: scale(.97); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-cap > .zyx-ic { position: absolute; right: -14px; top: -10px; width: 110px; height: 110px; stroke-width: .8; opacity: .18; color: #fff; transform: rotate(-10deg); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-cap-copy { position: relative; display: flex; flex-direction: column; gap: 4px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-cap-copy strong { font-family: var(--zx-serif); font-size: 24px; font-weight: 650; line-height: 1; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-cap-copy small { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+
+/* ---------- mini player: a slim bar ---------- */
+html[data-zyx-layout="atelier"] .zyx-root:not(.has-track) .zyx-mini, html[data-zyx-layout="atelier"] .zyx-root.is-player-open .zyx-mini, html[data-zyx-layout="atelier"] .zyx-root.is-player-open .zyx-nav { display: none; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mini { all: unset; box-sizing: border-box; position: relative; z-index: 4; display: flex; align-items: center; gap: 10px; flex: 0 0 auto; margin: 0 12px 10px; padding: 8px 10px 8px 8px; height: 62px;
+  border: 1px solid var(--zx-edge); border-radius: 12px; background: rgba(17, 20, 28, .94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 24px rgba(0, 0, 0, .5); overflow: hidden; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mini-main { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; cursor: pointer; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mini-cover { all: unset; position: relative; display: grid; place-items: center; flex: 0 0 46px; width: 46px; height: 46px; border-radius: 6px; overflow: hidden; font-family: var(--zx-serif); font-size: 18px; color: rgba(243, 236, 223, .85); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mini-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mini-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mini-title { font-size: 13px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mini-artist { font-size: 11.5px; color: var(--zx-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mini-control { all: unset; box-sizing: border-box; display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; color: var(--zx-text-soft); cursor: pointer; transition: transform .15s, background .2s; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mini-control .zyx-ic { width: 20px; height: 20px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mini-control:active { transform: scale(.88); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mini-control--play { background: var(--zx-grad); color: var(--zx-accent-ink); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mini-prog { left: 0; bottom: 0; height: 2px; max-width: 100%; border-radius: 0; box-shadow: none; background: var(--zx-accent); }
+
+/* ---------- navigation: a floating dock ---------- */
+html[data-zyx-layout="atelier"] .zyx-root .zyx-nav { all: unset; box-sizing: border-box; flex: 0 0 auto; align-self: center; display: flex; gap: 4px; padding: 6px; margin: 0 0 calc(14px + env(safe-area-inset-bottom)); border-radius: 999px; z-index: 4;
+  border: 1px solid var(--zx-edge); background: rgba(17, 20, 28, .94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 12px 28px rgba(0, 0, 0, .55); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-navbtn { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 0; height: 46px; min-width: 46px; padding: 0 13px; border-radius: 999px; color: var(--zx-muted); cursor: pointer; transition: background .3s, color .3s, padding .3s cubic-bezier(.16, .84, .24, 1); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-navbtn .zyx-ic { width: 22px; height: 22px; flex: 0 0 auto; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-navbtn span { max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; font-size: 13px; font-weight: 700; letter-spacing: .02em; text-transform: none; transition: max-width .3s cubic-bezier(.16, .84, .24, 1), opacity .25s, margin .3s; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-navbtn[aria-expanded="true"], html[data-zyx-layout="atelier"] .zyx-root:not(.is-sheet-open) #zyx-home-btn { background: var(--zx-grad); color: var(--zx-accent-ink); padding: 0 18px 0 14px; box-shadow: none; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-navbtn[aria-expanded="true"] span, html[data-zyx-layout="atelier"] .zyx-root:not(.is-sheet-open) #zyx-home-btn span { max-width: 80px; opacity: 1; margin-left: 8px; }
+
+/* ---------- now playing: calmer and more typographic ---------- */
+html[data-zyx-layout="atelier"] .zyx-root .zyx-player-view { background: radial-gradient(120% 60% at 50% 0%, #1b1710 0%, #0a0c12 60%); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-player-back, html[data-zyx-layout="atelier"] .zyx-root .zyx-player-more, html[data-zyx-layout="atelier"] .zyx-root .zyx-player-queue { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--zx-text-soft); cursor: pointer; border: 1px solid var(--zx-edge); transition: transform .15s, background .2s; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-player-back:active, html[data-zyx-layout="atelier"] .zyx-root .zyx-player-more:active, html[data-zyx-layout="atelier"] .zyx-root .zyx-player-queue:active { transform: scale(.9); background: rgba(243, 236, 223, .08); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-player-label { font-size: 10px; letter-spacing: .34em; color: var(--zx-muted); font-weight: 700; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mode-pill { all: unset; display: flex; gap: 22px; justify-content: center; margin-top: 6px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mode-btn { all: unset; box-sizing: border-box; padding: 6px 0; font-size: 13px; font-weight: 600; color: var(--zx-muted); cursor: pointer; position: relative; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mode-btn[aria-pressed="true"] { color: var(--zx-text); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-mode-btn[aria-pressed="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--zx-accent); border-radius: 2px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-plate { display: none; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-info { text-align: left; padding: 6px 6px 14px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-source { all: unset; display: block; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--zx-accent-hi); font-weight: 700; margin-bottom: 8px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-title { font-size: clamp(22px, 6.4vw, 28px); line-height: 1.18; text-align: left; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-artist { margin-top: 8px; font-size: 14px; color: var(--zx-text-soft); text-align: left; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-deck { all: unset; display: block; box-sizing: border-box; padding: 0 4px 6px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-seekrow { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-time { font-size: 11px; color: var(--zx-muted); text-align: center; font-variant-numeric: tabular-nums; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-range-well { all: unset; display: block; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-range::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; box-shadow: none; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; margin-top: -5.5px; border: 0; border-radius: 50%; background: var(--zx-accent-hi); box-shadow: 0 0 0 5px rgba(227, 167, 60, .18); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-transport { display: flex; align-items: center; justify-content: space-between; padding: 6px 4px 14px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-key { all: unset; box-sizing: border-box; display: grid; place-items: center; position: relative; width: 48px; height: 48px; border-radius: 50%; color: var(--zx-text-soft); cursor: pointer; transition: transform .15s, color .2s, background .2s; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-key:active { transform: scale(.88); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-key .zyx-ic { width: 24px; height: 24px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-key[aria-pressed="true"] { color: var(--zx-accent-hi); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-key--sm { width: 42px; height: 42px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-key--sm .zyx-ic { width: 22px; height: 22px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-key--play { width: 70px; height: 70px; background: var(--zx-grad); color: var(--zx-accent-ink); box-shadow: 0 10px 22px rgba(0, 0, 0, .5); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-key--play .zyx-play-well { all: unset; display: grid; place-items: center; width: 100%; height: 100%; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-key--play .zyx-ic { width: 30px; height: 30px; color: var(--zx-accent-ink); }
+html[data-zyx-layout="atelier"] .zyx-root.is-playing .zyx-key--play::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--zx-accent-hi); pointer-events: none; animation: zyx-ring 2.2s ease-out infinite; }
+@keyframes zyx-ring { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.5); opacity: 0; } }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-badge { color: var(--zx-accent-hi); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-aux { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-aux-left { display: flex; align-items: center; gap: 8px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-key--pill { width: auto; height: 38px; padding: 0 14px; gap: 8px; display: flex; border-radius: 999px; border: 1px solid var(--zx-edge); font-size: 12.5px; font-weight: 650; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-key--pill .zyx-ic { width: 18px; height: 18px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-vol { display: flex; align-items: center; gap: 6px; flex: 1; max-width: 220px; }
+
+/* ---------- the browsing sheet (library, search, up next) ---------- */
+html[data-zyx-layout="atelier"] .zyx-root .zyx-sheet { background: #0e1017; border-radius: 20px 20px 0 0; border-top: 1px solid var(--zx-edge); box-shadow: 0 -20px 50px rgba(0, 0, 0, .6); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-sheet-grab span { background: rgba(243, 236, 223, .2); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-tabs { all: unset; display: flex; gap: 26px; flex: 1; padding: 0 4px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-tab { all: unset; box-sizing: border-box; padding: 14px 0 12px; font-size: 13.5px; font-weight: 650; color: var(--zx-muted); cursor: pointer; position: relative; text-transform: none; letter-spacing: 0; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-tab[aria-selected="true"] { color: var(--zx-text); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--zx-accent); border-radius: 2px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-sheet .zyx-icon-btn, html[data-zyx-layout="atelier"] .zyx-root .zyx-close { background: transparent; box-shadow: none; border: 1px solid var(--zx-edge); border-radius: 50%; color: var(--zx-text-soft); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-plhead h2 { font-family: var(--zx-serif); font-size: 21px; font-weight: 650; letter-spacing: 0; text-transform: none; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-plsub { color: var(--zx-muted); font-size: 12px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-count-pill { background: none; border: 1px solid var(--zx-edge); box-shadow: none; color: var(--zx-text-soft); font-size: 11px; border-radius: 999px; padding: 4px 10px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-field { background: transparent; border: 0; border-bottom: 1px solid var(--zx-edge); border-radius: 0; box-shadow: none; height: 46px; padding-left: 36px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-field:focus { border-bottom-color: var(--zx-accent); box-shadow: none; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-seg { gap: 8px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-seg span { background: transparent; border: 1px solid var(--zx-edge); box-shadow: none; border-radius: 999px; min-height: 38px; font-size: 11.5px; letter-spacing: .08em; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-seg input:checked + span { background: var(--zx-grad); color: var(--zx-accent-ink); border-color: transparent; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-row { border-radius: 0; border-bottom: 1px solid var(--zx-edge); background: none; box-shadow: none; min-height: 58px; }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-row[aria-current="true"] { background: linear-gradient(90deg, rgba(227, 167, 60, .12), transparent); box-shadow: inset 3px 0 0 var(--zx-accent); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-row-n { color: var(--zx-muted); font-family: var(--zx-serif); }
+html[data-zyx-layout="atelier"] .zyx-root .zyx-row-t { font-size: 14px; font-weight: 600; }
+
+/* toasts and small chrome */
+html[data-zyx-layout="atelier"] .zyx-root .zyx-toast { border-radius: 10px; background: #171a23; border: 1px solid var(--zx-edge); box-shadow: 0 12px 28px rgba(0, 0, 0, .55); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { html[data-zyx-layout="atelier"] .zyx-root.is-playing .zyx-key--play::after, html[data-zyx-layout="atelier"] .zyx-root .zyx-mood.is-active::after { animation: none; } }
