@@ -2,7 +2,7 @@
    Load it in <head> (not deferred) so the look is set before the first paint. */
 (function () {
   "use strict";
-  var KEY = "zynoxify:theme";
+  var KEY = "zynoxify:look";
   var LOOKS = { atelier: { theme: "brass", layout: "atelier", meta: "#0a0c12", name: "Atelier" }, brass: { theme: "brass", layout: "", meta: "#0a0c12", name: "Brass" }, clay: { theme: "clay", layout: "", meta: "#0d0f14", name: "Classic" } };
   function current() {
     var m = /[?&]theme=(atelier|brass|clay)(?:&|$)/.exec(location.search);
@@ -16,7 +16,6 @@
     if (l.layout) h.setAttribute("data-zyx-layout", l.layout); else h.removeAttribute("data-zyx-layout");
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", l.meta);
-    try { localStorage.setItem(KEY, t); } catch (_) {}
   }
   apply(current());
   function say(text) {
@@ -42,6 +41,7 @@
       b.setAttribute("aria-pressed", String(current() === t));
       b.addEventListener("click", function () {
         apply(t);
+        try { localStorage.setItem(KEY, t); } catch (_) {}
         box.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
         say("Look changed to " + LOOKS[t].name);
       });
