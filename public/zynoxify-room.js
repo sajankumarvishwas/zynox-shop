@@ -38,6 +38,7 @@
   let me = null, room = null, es = null, offset = 0, loop = 0, clockTimer = 0;
   let lastFix = 0, loadingKey = "", loadStarted = 0, forceSync = false, status = "idle", errCount = 0;
   let readySent = -1, missingFor = -1, primeAt = 0, startTimer = 0, startTimerRev = -1;
+  let diag = null, lastRtt = 0;
   let nudge = 0;
   try { nudge = Math.max(-300, Math.min(300, Number(localStorage.getItem(NKEY)) || 0)); } catch (_) {}
   const ROOM = { active: false, intercept: intercept, plan: planStep, suggest: suggest };
@@ -67,6 +68,7 @@
     }
     if (!samples.length) return;
     samples.sort((x, y) => x.rtt - y.rtt);
+    lastRtt = samples[0].rtt;
     const best = samples.slice(0, 3).map((x) => x.off).sort((x, y) => x - y);
     offset = best[Math.floor(best.length / 2)];
   }
@@ -109,12 +111,17 @@
       if (info.time > 0.3) return { action: "seek", pos: 0, status: "waiting" };
       return { action: "ready", status: "waiting" };
     }
-    if (!info.ready || info.buffering) return { action: "wait", status: "buffering" };
     if (st.playing && nowServer < st.at) {
       /* a shared start time in the future: hold, then everyone starts together */
       if (info.playing) return { action: "pause", status: "starting" };
       return { action: "hold", startIn: st.at - nowServer, status: "starting" };
     }
+    if (st.playing && info.kind === "local" && !info.playing && !info.ended) {
+      /* play() itself starts the loading, so never wait for the browser to report ready first */
+      const exp0 = st.pos + (nowServer - st.at) / 1000 + o.nudge / 1000;
+      return { action: "resume", pos: Math.max(0, exp0), seek: Math.abs(info.time - exp0) > 0.35, status: "syncing" };
+    }
+    if (!info.ready || info.buffering) return { action: "wait", status: "buffering" };
     if (st.playing && info.ended) return { action: "wait", status: "syncing" };
     if (st.playing) {
       const exp = st.pos + (nowServer - st.at) / 1000 + o.nudge / 1000;
@@ -153,6 +160,7 @@
     if (!ROOM.active || !room) return;
     const st = room.state, info = app.roomInfo(), now = performance.now();
     const p = planStep(st, info, serverNow(), { nudge: nudge, sinceFix: now - lastFix, force: forceSync });
+    diag = { status: p.status, drift: p.drift, kind: info.kind, loaded: info.loaded, ready: info.ready };
     switch (p.action) {
       case "load":
       case "loadhold": {
@@ -168,7 +176,10 @@
       }
       case "prime": primeAt = now; app.roomPrime(); break;
       case "unprime": app.roomUnprime(); break;
-      case "wait": if (info.priming && primeAt && now - primeAt > 9000) app.roomUnprime(); break;
+      case "wait":
+        if (info.priming && primeAt && now - primeAt > 9000) app.roomUnprime();
+        if (st.loading && loadStarted && now - loadStarted > 12000) sendReady(st.trackRev, false);
+        break;
       case "ready": sendReady(st.trackRev, false); break;
       case "hold": scheduleStart(p.startIn, st.rev); break;
       case "pause": app.roomPause(); break;
@@ -182,6 +193,7 @@
     }
     if (p.action !== "seek") forceSync = forceSync && p.action === "wait";
     setStatus(p.status);
+    renderDiag();
   }
 
   /* ---------- admin gate (called from zynoxify.js) ---------- */
@@ -447,6 +459,7 @@
         <label class="zyx-room-nudgehead" for="zyx-room-nudge"><strong>Fine-tune this phone</strong><span id="zyx-room-nudge-val">0 ms</span></label>
         <input class="zyx-range zyx-room-nudge" id="zyx-room-nudge" type="range" min="-300" max="300" step="10" value="0">
         <small>Sounds late? Slide right. Sounds early? Slide left.</small>
+        <small id="zyx-room-diag"></small>
         <button type="button" class="zyx-ml-btn" id="zyx-room-resync"><svg class="zyx-ic" aria-hidden="true"><use href="#zi-sync"/></svg><span>Resync now</span></button>
       </div>
       <div class="zyx-room-card">
@@ -520,8 +533,9 @@
   }
   let lastReact = 0;
   const nudgeLabel = () => (nudge > 0 ? "+" : "") + nudge + " ms";
+  function isLocalHost() { const h = location.hostname; return h === "localhost" || h === "127.0.0.1" || h === "::1"; }
   function inviteUrl() {
-    const base = lanBase || location.origin;
+    const base = isLocalHost() ? (lanBase || location.origin) : location.origin;
     return base + "/zynoxify.html?room=" + (room ? room.code : "");
   }
   let lanBase = "";
@@ -533,8 +547,7 @@
   function renderShare() {
     const el = Rm("url");
     if (!el) return;
-    const host = location.hostname;
-    const local = host === "localhost" || host === "127.0.0.1" || host === "::1";
+    const local = isLocalHost();
     if (lanBase || !local) { el.textContent = inviteUrl(); el.classList.remove("is-warn"); }
     else {
       el.textContent = "Friends must open this app with your phone's Wi-Fi address, for example http://192.168.1.5:" + (location.port || "3001") + "/zynoxify.html and enter the code " + (room ? room.code : "") + ". Find the address in your Wi-Fi settings.";
@@ -552,7 +565,7 @@
   }
   function openRoomPanel() {
     if (!ROOM.active) return;
-    if (!panelEl) { buildPanel(); loadLan(); }
+    if (!panelEl) { buildPanel(); if (isLocalHost()) loadLan(); else renderShare(); }
     panelEl.hidden = false;
     renderAll();
     requestAnimationFrame(() => requestAnimationFrame(() => panelEl.classList.add("is-open")));
@@ -563,6 +576,12 @@
     const el = panelEl;
     if (immediate) { el.hidden = true; return; }
     setTimeout(() => { if (!el.classList.contains("is-open")) el.hidden = true; }, 420);
+  }
+  function renderDiag() {
+    const el = Rm("diag");
+    if (!el || !diag || !panelEl || panelEl.hidden) return;
+    const dr = typeof diag.drift === "number" ? Math.round(diag.drift * 1000) + " ms" : "-";
+    el.textContent = "Sync: " + diag.status + " | drift " + dr + " | clock " + Math.round(offset) + " ms | ping " + Math.round(lastRtt) + " ms | " + (diag.kind ? diag.kind + (diag.loaded ? " loaded" : " loading") : "no song");
   }
   function renderStatus() {
     const t = Rm("status-text");

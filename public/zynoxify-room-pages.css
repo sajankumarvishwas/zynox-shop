@@ -1,0 +1,29 @@
+/* ZYNOXIFY MUSIC - Mehfil pages (Room / Queue / Chat / Settings) */
+.zyx-room.zyx-rp-on .zyx-room-scroll { display: flex; flex-direction: column; overflow: hidden; padding: 0; gap: 0; }
+.zyx-rp-tabs { position: relative; flex: 0 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 16px; border-bottom: 1px solid var(--zx-edge, rgba(255, 255, 255, .09)); }
+.zyx-rp-tab {
+  all: unset; box-sizing: border-box; position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 0 4px;
+  font-size: 13px; font-weight: 650; letter-spacing: .01em; color: var(--zx-muted, #948e82); cursor: pointer; transition: color .2s;
+}
+.zyx-rp-tab[aria-selected="true"] { color: var(--zx-text, #f3ecdf); }
+.zyx-rp-tab:focus-visible { outline: 2px solid var(--zx-accent, #e3a73c); outline-offset: -4px; border-radius: 10px; }
+.zyx-rp-ind { position: absolute; left: 0; bottom: -1px; width: 25%; height: 2px; padding: 0 14px; box-sizing: border-box; pointer-events: none; will-change: transform; }
+.zyx-rp-ind::after { content: ""; display: block; height: 2px; border-radius: 2px; background: var(--zx-accent, #e3a73c); }
+.zyx-rp-badge { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; box-sizing: border-box; background: var(--zx-accent, #e3a73c); color: var(--zx-accent-ink, #1b1306); font-size: 10.5px; font-weight: 800; line-height: 18px; text-align: center; animation: zyx-rp-pop .3s cubic-bezier(.16, .84, .24, 1); }
+.zyx-rp-badge[hidden] { display: none; }
+@keyframes zyx-rp-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.zyx-rp-pager { flex: 1 1 auto; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.zyx-rp-pager::-webkit-scrollbar { display: none; }
+.zyx-rp-page { flex: 0 0 100%; min-width: 0; box-sizing: border-box; overflow-y: auto; scroll-snap-align: start; scroll-snap-stop: always; padding: 16px 16px calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; overscroll-behavior: contain; }
+.zyx-rp-page > * { flex: 0 0 auto; }
+.zyx-rp-page > .zyx-room-card { margin: 0; }
+.zyx-rp-page .zyx-room-h { margin: 6px 0 0; }
+.zyx-rp-empty { color: var(--zx-muted, #948e82); text-align: center; padding: 30px 0; }
+
+/* the chat page: a tall conversation with the message box pinned at the bottom */
+.zyx-rp-page--chat { overflow: hidden; gap: 0; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+.zyx-rp-page--chat > #zyx-x-list { flex: 1 1 auto; min-height: 0; max-height: none; border-radius: 16px; padding: 14px; gap: 10px; scroll-behavior: smooth; }
+.zyx-rp-page--chat > #zyx-x-list:empty::before { padding: 60px 0; }
+.zyx-rp-page--chat > #zyx-x-list ~ form, .zyx-rp-page--chat > form { flex: 0 0 auto; margin: 12px 0 0; }
+.zyx-rp-page--chat .zyx-x-msg { max-width: 88%; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .zyx-rp-badge { animation: none; } .zyx-rp-page--chat > #zyx-x-list { scroll-behavior: auto; } }

@@ -22,8 +22,8 @@ const ADMIN_GRACE_MS = 45 * 1000;
 const OFFLINE_DROP_MS = 5 * 60 * 1000;
 const SHOW_OFFLINE_MS = 90 * 1000;
 const LOAD_TIMEOUT_MS = Number(process.env.ZYNOXIFY_ROOM_LOAD_TIMEOUT_MS) || 15000;
-const START_LEAD_MS = 1200;
-const RESUME_LEAD_MS = 400;
+const START_LEAD_MS = 1800;
+const RESUME_LEAD_MS = 700;
 const REACTIONS = ["heart", "flame", "bolt", "note"];
 
 const rooms = new Map();
@@ -283,7 +283,7 @@ function startTrack(r, track, by) {
     r.loading = { trackRev: rev, ready: new Set(), timer: setTimeout(() => finishLoading(r, rev), LOAD_TIMEOUT_MS) };
     if (r.loading.timer.unref) r.loading.timer.unref();
   } else {
-    s.playing = true; s.at = Date.now() + (online > 1 ? 800 : 0);
+    s.playing = true; s.at = Date.now() + (online > 1 ? 1000 : 0);
   }
 }
 

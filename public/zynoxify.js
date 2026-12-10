@@ -1226,8 +1226,8 @@ window.ZynoxifyMusic = {
     if (cur.kind === "local") {
       info.key = "local:" + songs[cur.idx];
       const blobbed = roomBlob.key === songs[cur.idx];
-      info.ready = audio.readyState >= 2;
-      info.loaded = blobbed ? (roomBlob.ready && audio.readyState >= 2) : audio.readyState >= 3;
+      info.ready = audio.readyState >= 2 || (blobbed && roomBlob.ready && audio.readyState >= 1);
+      info.loaded = blobbed ? (roomBlob.ready && audio.readyState >= 1) : audio.readyState >= 3;
       info.ended = !!audio.ended;
       info.time = audio.currentTime || 0;
     } else if (cur.kind === "embed" && cur.item) {
@@ -1253,12 +1253,14 @@ window.ZynoxifyMusic = {
       audio.playbackRate = 1;
       if (e.kind === "local" && Number.isInteger(e.idx) && songs[e.idx] !== undefined) {
         loadLocal(e.idx);
+        audio.preload = "auto";
         const idx = e.idx, key = songs[idx], src = audio.src;
         roomBlob.key = key; roomBlob.ready = false;
         fetch(src).then(function (r) { if (!r.ok) throw new Error("load"); return r.blob(); }).then(function (b) {
           if (roomBlob.key !== key || !cur || cur.kind !== "local" || cur.idx !== idx) return;
           if (roomBlob.url) URL.revokeObjectURL(roomBlob.url);
           roomBlob.url = URL.createObjectURL(b);
+          audio.preload = "auto";
           audio.src = roomBlob.url;
           roomBlob.ready = true;
         }).catch(function () { if (roomBlob.key === key) roomBlob.ready = true; });
